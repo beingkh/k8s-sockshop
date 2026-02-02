@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: front-end-configmap
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/component: frontend
+    kubernetes.io/type: configmap
+    kubernetes.io/env: dev
+data:
+  session_redis: "true"

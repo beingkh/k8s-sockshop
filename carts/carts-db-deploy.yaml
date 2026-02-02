@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: carts-db-deploy
+  namespace: cart-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/component: database
+    kubernetes.io/type: carts-database
+    kubernetes.io/env: dev
+spec:
+  serviceName: carts-db-service
+  replicas: 2
+  selector:
+    matchLabels:
+      kubernetes.io/component: database
+      kubernetes.io/env: dev
+  template:
+    metadata:
+      labels:
+        kubernetes.io/project: sockshop
+        kubernetes.io/component: database
+        kubernetes.io/type: carts-database
+        kubernetes.io/env: dev
+    spec:
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false
+      dnsPolicy: ClusterFirst
+      containers:
+      - name: carts-db
+        image: quay.io/mongodb/mongodb:org-4.4-standalone-ubuntu2204
+        imagePullPolicy: Always
+        ports:
+        - name: mongo
+          containerPort: 27017
+        startupProbe:
+          exec:
+            command: [ "mongosh", "--port", "27017", "--quiet", "--eval", "db.adminCommand('ping')" ]
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          failureThreshold: 30 # 5 minutes total startup time
+        readinessProbe:
+          exec:
+            command: [ "mongosh", "--port", "27017", "--quiet", "--eval", "db.adminCommand('ping')" ]
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          exec:
+            command: [ "mongosh", "--port", "27017", "--quiet", "--eval", "db.adminCommand('ping')" ]
+          initialDelaySeconds: 20
+          periodSeconds: 20
+        volumeMounts:
+        - mountPath: /tmp
+          name: carts-db-temp-vol
+        - mountPath: /data/db
+          name: carts-db-vol
+      volumes:
+      - name: carts-db-temp-vol
+        emptyDir: {}
+  volumeClaimTemplates:
+  - metadata:
+      name: carts-db-vol
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "longhorn"
+      resources:
+        requests:
+          storage: 5Gi

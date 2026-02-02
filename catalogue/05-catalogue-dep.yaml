@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue-deployment
+  namespace: catalogue-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/component: catalogue
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      kubernetes.io/component: catalogue
+      kubernetes.io/env: dev
+  template:
+    metadata:
+      labels:
+        kubernetes.io/project: sockshop
+        kubernetes.io/component: catalogue
+        kubernetes.io/type: deployment
+        kubernetes.io/env: dev
+    spec:
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false
+      containers:
+      - name: catalogue
+        image: quay.io/powercloud/sock-shop-catalogue:latest
+        imagePullPolicy: Always
+        command: [ "/opt/app" ]
+        args:
+        - "-port=8080"
+        - "-DSN=root:admin@tcp(catalogue-db:3306)/socksdb"
+        resources:
+          limits:
+            cpu: 200m
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        ports:
+        - containerPort: 8080
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          failureThreshold: 30
+          periodSeconds: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          periodSeconds: 5
+---
+
+

@@ -1,0 +1,101 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cart-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: catalogue-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: frontend-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: orders-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: payment-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: queuemaster-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rabbitmq-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sessiondb-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shipping-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: user-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: userdb-sockshop
+  labels:
+    kubernetes.io/project: sockshop
+    kubernetes.io/env: dev
+    kubernetes.io/version: "1.0.0"
+---
+
+
